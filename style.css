@@ -1,0 +1,682 @@
+:root {
+    --bg-gradient: radial-gradient(circle at top right, #1e1b4b, #0f172a, #020617);
+    --panel-bg: rgba(30, 41, 59, 0.45);
+    --text-main: #ffffff;
+    --text-muted: #94a3b8;
+    --text-label: #64748b;
+    --input-color: #38bdf8;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --input-line: rgba(56, 189, 248, 0.3);
+    --key-bg: rgba(255,255,255,.03);
+    --key-border: rgba(255,255,255,.05);
+    --key-text: #cbd5e1;
+    --logger-bg: rgba(15,23,42,.6);
+    --price-color:#ffffff;
+--shipping-color:#38bdf8;
+
+--next-gradient1:#0ea5e9;
+--next-gradient2:#2563eb;
+
+--copy-bg:#2563eb;
+--history-bg:#2563eb;
+}
+
+/* ===========================
+   LIGHT
+=========================== */
+
+.light{
+
+    --bg-gradient: linear-gradient(135deg,#f1f5f9,#e2e8f0);
+    --panel-bg: rgba(255,255,255,.88);
+
+    --text-main:#0f172a;
+    --text-muted:#475569;
+    --text-label:#64748b;
+
+    --input-color:#0284c7;
+
+    --border-color:rgba(0,0,0,.08);
+    --input-line:rgba(2,132,199,.3);
+
+    --key-bg:#ffffff;
+    --key-border:#e2e8f0;
+    --key-text:#334155;
+
+    --logger-bg:rgba(241,245,249,.92);
+
+    --price-color:#0f172a;
+    --shipping-color:#0284c7;
+
+    --next-gradient1:#38bdf8;
+    --next-gradient2:#2563eb;
+
+    --copy-bg:#2563eb;
+    --history-bg:#2563eb;
+}
+/* ===========================
+   PINK
+=========================== */
+
+.pink{
+
+    --bg-gradient:linear-gradient(135deg,#ffd6e8,#ffe8f2);
+    --panel-bg:rgba(255,255,255,.90);
+
+    --text-main:#3f3f46;
+    --text-muted:#6b7280;
+    --text-label:#9ca3af;
+
+    --input-color:#ec4899;
+
+    --border-color:rgba(236,72,153,.15);
+    --input-line:rgba(236,72,153,.35);
+
+    --key-bg:#ffffff;
+    --key-border:#fbcfe8;
+    --key-text:#374151;
+
+    --logger-bg:#fff7fb;
+
+    --price-color:#db2777;
+    --shipping-color:#ec4899;
+
+    --next-gradient1:#f472b6;
+    --next-gradient2:#ec4899;
+
+    --copy-bg:#ec4899;
+    --history-bg:#ec4899;
+}
+
+/* ===========================
+   MINT
+=========================== */
+
+.mint{
+
+    --bg-gradient:linear-gradient(135deg,#dffcf2,#f0fff9);
+    --panel-bg:rgba(255,255,255,.90);
+
+    --text-main:#374151;
+    --text-muted:#6b7280;
+    --text-label:#9ca3af;
+
+    --input-color:#10b981;
+
+    --border-color:rgba(16,185,129,.15);
+    --input-line:rgba(16,185,129,.35);
+
+    --key-bg:#ffffff;
+    --key-border:#bbf7d0;
+    --key-text:#374151;
+
+    --logger-bg:#f3fffb;
+
+    --price-color:#059669;
+    --shipping-color:#10b981;
+
+    --next-gradient1:#34d399;
+    --next-gradient2:#10b981;
+
+    --copy-bg:#10b981;
+    --history-bg:#10b981;
+}
+
+/* ===========================
+   LAVENDER
+=========================== */
+
+.lavender{
+
+    --bg-gradient:linear-gradient(135deg,#ece9ff,#f8f6ff);
+    --panel-bg:rgba(255,255,255,.90);
+
+    --text-main:#374151;
+    --text-muted:#6b7280;
+    --text-label:#9ca3af;
+
+    --input-color:#8b5cf6;
+
+    --border-color:rgba(139,92,246,.15);
+    --input-line:rgba(139,92,246,.35);
+
+    --key-bg:#ffffff;
+    --key-border:#ddd6fe;
+    --key-text:#374151;
+
+    --logger-bg:#faf8ff;
+
+    --price-color:#7c3aed;
+    --shipping-color:#8b5cf6;
+
+    --next-gradient1:#a78bfa;
+    --next-gradient2:#8b5cf6;
+
+    --copy-bg:#8b5cf6;
+    --history-bg:#8b5cf6;
+}
+
+/* ===========================
+   PEACH
+=========================== */
+
+.peach{
+
+    --bg-gradient:linear-gradient(135deg,#ffe7d6,#fff5ec);
+    --panel-bg:rgba(255,255,255,.90);
+
+    --text-main:#374151;
+    --text-muted:#6b7280;
+    --text-label:#9ca3af;
+
+    --input-color:#f97316;
+
+    --border-color:rgba(249,115,22,.15);
+    --input-line:rgba(249,115,22,.35);
+
+    --key-bg:#ffffff;
+    --key-border:#fed7aa;
+    --key-text:#374151;
+
+    --logger-bg:#fffaf6;
+
+    --price-color:#ea580c;
+    --shipping-color:#f97316;
+
+    --next-gradient1:#fb923c;
+    --next-gradient2:#f97316;
+
+    --copy-bg:#f97316;
+    --history-bg:#f97316;
+}
+
+/* ===========================
+   BODY
+=========================== */
+
+body{
+    margin:0;
+    padding:0;
+    font-family:'Segoe UI',Roboto,sans-serif;
+    background:var(--bg-gradient);
+    color:var(--text-main);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    transition:.35s;
+}
+
+.calculator-container{
+    width:100%;
+    max-width:440px;
+    background:var(--panel-bg);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    padding:28px;
+    border-radius:24px;
+    border:1px solid var(--border-color);
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
+    box-sizing:border-box;
+}
+
+/* ===========================
+   THEME BUTTON
+=========================== */
+
+.theme-toggle-container{
+    display:flex;
+    justify-content:flex-end;
+    margin-bottom:16px;
+}
+
+.theme-btn{
+    background:var(--key-bg);
+    border:1px solid var(--key-border);
+    color:var(--text-main);
+    padding:8px 14px;
+    border-radius:20px;
+    cursor:pointer;
+    font-size:.8rem;
+    font-weight:600;
+    transition:.25s;
+}
+
+.theme-btn:hover{
+    transform:translateY(-2px);
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.header-section{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.header-section h1{
+    font-size:.9rem;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    color:var(--text-muted);
+    margin:0 0 10px;
+}
+
+.price-display-input{
+    font-size:3.2rem;
+    font-weight:800;
+    color:var(--text-main);
+    background:transparent;
+    border:none;
+    text-align:center;
+    width:100%;
+    outline:none;
+    letter-spacing:-.03em;
+}
+
+/* ===========================
+   SHIPPING
+=========================== */
+
+.input-section{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    margin-bottom:24px;
+}
+
+.input-section label{
+    font-size:.8rem;
+    font-weight:500;
+    color:var(--text-label);
+    text-transform:uppercase;
+    margin-bottom:6px;
+}
+
+.input-section input{
+    width:80%;
+    text-align:center;
+    font-size:1.8rem;
+    font-weight:600;
+    padding:4px 0;
+    color:var(--input-color);
+    border:none;
+    border-bottom:2px solid var(--input-line);
+    background:transparent;
+    outline:none;
+}
+
+.input-section input.active-input{
+    border-bottom-color:var(--input-color);
+}
+
+/* ===========================
+   KEYPAD
+=========================== */
+
+.keypad-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    max-width:280px;
+    margin:0 auto 24px;
+}
+
+.key-btn{
+    background:var(--key-bg);
+    border:1px solid var(--key-border);
+    color:var(--key-text);
+    font-size:1.3rem;
+    font-weight:500;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    cursor:pointer;
+    margin:auto;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:.18s;
+}
+
+.key-btn:hover{
+    transform:scale(1.05);
+}
+
+.key-btn:active{
+    transform:scale(.95);
+}
+
+/* ===========================
+   ACTIONS
+=========================== */
+
+.actions-container{
+    display:flex;
+    gap:16px;
+    max-width:280px;
+    margin:auto;
+}
+
+.action-btn{
+    flex:1;
+    border:none;
+    border-radius:30px;
+    padding:12px 0;
+    cursor:pointer;
+    font-size:.9rem;
+    font-weight:600;
+    letter-spacing:.08em;
+}
+
+.next-btn{
+    background:linear-gradient(135deg,#0ea5e9,#2563eb);
+    color:white;
+}
+
+.reset-btn{
+    background:rgba(255,255,255,.08);
+    color:var(--text-muted);
+    border:1px solid var(--border-color);
+}
+
+/* ===========================
+   LOGGER
+=========================== */
+
+.debug-logger{
+    margin-top:24px;
+    background:var(--logger-bg);
+    border-radius:16px;
+    padding:14px;
+    border:1px solid var(--border-color);
+    font-family:monospace;
+    font-size:.75rem;
+    color:var(--text-label);
+}
+
+.debug-logger div{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* ===========================
+   COPY BUTTON
+=========================== */
+
+.copy-btn{
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:8px;
+    padding:4px 10px;
+    cursor:pointer;
+    font-size:11px;
+    font-weight:600;
+    transition:.2s;
+}
+
+.copy-btn:hover{
+    opacity:.85;
+}
+
+/* ===========================
+   HISTORY
+=========================== */
+
+.history-container{
+    margin-top:20px;
+    background:var(--logger-bg);
+    border:1px solid var(--border-color);
+    border-radius:16px;
+    padding:14px;
+}
+
+.history-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:10px;
+    font-weight:600;
+    color:var(--text-main);
+}
+
+.history-toggle{
+    border:none;
+    background:#2563eb;
+    color:white;
+    border-radius:8px;
+    padding:5px 12px;
+    cursor:pointer;
+    font-size:12px;
+}
+
+.history-toggle:hover{
+    opacity:.85;
+}
+
+#history-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:12px;
+}
+
+#history-table th{
+    padding:8px;
+    border-bottom:1px solid var(--border-color);
+    color:var(--text-main);
+}
+
+#history-table td{
+    padding:8px;
+    text-align:center;
+    border-bottom:1px solid var(--border-color);
+}
+
+.hidden-history{
+    display:none;
+}
+/* =========================================================
+   RESPONSIVE DESIGN
+   Desktop: 1025px+
+   Tablet: 769px - 1024px
+   Mobile: 481px - 768px
+   Small Phones: 480px and below
+========================================================= */
+
+/* -------------------------
+   TABLETS
+------------------------- */
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    body{
+        padding:30px;
+    }
+
+    .calculator-container{
+        width:100%;
+        max-width:600px;
+        padding:32px;
+    }
+
+    .price-display-input{
+        font-size:3.4rem;
+    }
+
+    .input-section input{
+        width:90%;
+        font-size:2rem;
+    }
+
+    .keypad-grid{
+        max-width:340px;
+        gap:18px;
+    }
+
+    .key-btn{
+        width:72px;
+        height:72px;
+        font-size:1.5rem;
+    }
+
+    .actions-container{
+        max-width:340px;
+    }
+
+    .action-btn{
+        padding:14px 0;
+        font-size:1rem;
+    }
+
+    .theme-btn{
+        font-size:.9rem;
+    }
+
+    .debug-logger{
+        font-size:.85rem;
+    }
+
+    #history-table{
+        font-size:13px;
+    }
+
+}
+
+/* -------------------------
+   MOBILE
+------------------------- */
+@media (max-width:768px){
+
+    body{
+        padding:20px;
+        align-items:flex-start;
+    }
+
+    .calculator-container{
+        width:100%;
+        max-width:100%;
+        margin-top:20px;
+        padding:22px;
+    }
+
+    .price-display-input{
+        font-size:2.6rem;
+    }
+
+    .input-section input{
+        width:100%;
+        font-size:1.6rem;
+    }
+
+    .keypad-grid{
+        max-width:100%;
+        gap:16px;
+    }
+
+    .key-btn{
+        width:72px;
+        height:72px;
+        font-size:1.5rem;
+    }
+
+    .actions-container{
+        max-width:100%;
+    }
+
+    .action-btn{
+        padding:14px 0;
+        font-size:1rem;
+    }
+
+    .theme-btn{
+        width:100%;
+        font-size:.9rem;
+    }
+
+    .debug-logger{
+        font-size:.82rem;
+    }
+
+    #history-table{
+        font-size:13px;
+    }
+
+}
+
+/* -------------------------
+   SMALL PHONES
+------------------------- */
+@media (max-width:480px){
+
+    body{
+        padding:12px;
+    }
+
+    .calculator-container{
+        padding:18px;
+        border-radius:20px;
+    }
+
+    .price-display-input{
+        font-size:2.2rem;
+    }
+
+    .input-section input{
+        font-size:1.4rem;
+    }
+
+    .keypad-grid{
+        gap:12px;
+    }
+
+    .key-btn{
+        width:65px;
+        height:65px;
+        font-size:1.35rem;
+    }
+
+    .action-btn{
+        font-size:.9rem;
+        padding:13px 0;
+    }
+
+    .theme-btn{
+        width:100%;
+    }
+
+    .history-container{
+        overflow-x:auto;
+    }
+
+    #history-table{
+        min-width:320px;
+    }
+
+}
+
+/* =========================================================
+   BUTTON ANIMATIONS
+========================================================= */
+
+.key-btn:active{
+    transform:scale(.92);
+}
+
+.action-btn:active{
+    transform:scale(.96);
+}
+
+.theme-btn:active{
+    transform:scale(.96);
+}
+
+.copy-btn:active{
+    transform:scale(.95);
+}
+
+.history-toggle:active{
+    transform:scale(.95);
+}

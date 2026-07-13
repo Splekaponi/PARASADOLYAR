@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PARASADOLYAR</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="calculator-container">
+
+        <!-- Theme Button -->
+        <div class="theme-toggle-container">
+            <button class="theme-btn" onclick="toggleTheme()" id="theme-toggle-btn">
+</button>
+        </div>
+
+        <!-- Product Price -->
+        <div class="header-section">
+            <h1>Product Price</h1>
+
+            <input
+                type="text"
+                id="final-price-display"
+                class="price-display-input active-input"
+                onclick="focusField('price')"
+                value="0"
+                readonly
+            >
+        </div>
+
+        <!-- Shipping -->
+        <div class="input-section">
+            <label>Enter Shipping</label>
+
+            <input
+                type="text"
+                id="shipping-input"
+                class="price-display-input"
+                onclick="focusField('shipping')"
+                value="0"
+                readonly
+            >
+        </div>
+
+        <!-- Keypad -->
+        <div class="keypad-grid">
+
+            <button class="key-btn" onclick="appendValue('7')">7</button>
+            <button class="key-btn" onclick="appendValue('8')">8</button>
+            <button class="key-btn" onclick="appendValue('9')">9</button>
+
+            <button class="key-btn" onclick="appendValue('4')">4</button>
+            <button class="key-btn" onclick="appendValue('5')">5</button>
+            <button class="key-btn" onclick="appendValue('6')">6</button>
+
+            <button class="key-btn" onclick="appendValue('1')">1</button>
+            <button class="key-btn" onclick="appendValue('2')">2</button>
+            <button class="key-btn" onclick="appendValue('3')">3</button>
+
+            <button class="key-btn" onclick="appendValue('.')">.</button>
+            <button class="key-btn" onclick="appendValue('0')">0</button>
+
+            <button class="key-btn" onclick="handleBackspace()">
+
+                <svg width="18" height="18" fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24">
+
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M12 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M3 12l6.414 6.414A2 2 0 0010.828 19h7.344a2 2 0 002-2V7a2 2 0 00-2-2h-7.344a2 2 0 00-1.414.586L3 12z"/>
+
+                </svg>
+
+            </button>
+
+        </div>
+
+        <!-- Buttons -->
+        <div class="actions-container">
+
+            <button
+                id="next-btn"
+                class="action-btn next-btn"
+                onclick="calculateFinalPrice()">
+
+                NEXT
+
+            </button>
+
+            <button
+                id="reset-btn"
+                class="action-btn reset-btn"
+                onclick="resetCalculator()">
+
+                RESET
+
+            </button>
+
+        </div>
+
+        <!-- Debug Logger -->
+        <div class="debug-logger">
+
+            <div>
+                <span>Base Price:</span>
+                <span id="log-price">0</span>
+            </div>
+
+            <div>
+                <span>Input Shipping:</span>
+                <span id="log-shipping">0</span>
+            </div>
+
+            <div style="margin-top:6px;border-top:1px solid var(--border-color);padding-top:6px;">
+                <span>Condition:</span>
+                <span id="log-condition">None</span>
+            </div>
+
+            <div>
+                <span>Calculation Trace:</span>
+                <span id="log-trace">Final = 0</span>
+            </div>
+
+            <!-- UPDATED FINAL RESULT -->
+
+            <div style="font-weight:600;margin-top:6px;display:flex;justify-content:space-between;align-items:center;">
+
+                <span id="log-final-label">
+                    Final Result:
+                </span>
+
+                <div style="display:flex;align-items:center;gap:8px;">
+
+                    <span id="log-final">
+                        0.00
+                    </span>
+
+                    <button
+                        id="copy-btn"
+                        class="copy-btn"
+                        onclick="copyFinalResult()">
+
+                        Copy
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- HISTORY -->
+
+        <div class="history-container">
+
+            <div class="history-header">
+
+                <span>Recent Calculations</span>
+
+                <button
+                    class="history-toggle"
+                    onclick="toggleHistory()">
+
+                    Hide
+
+                </button>
+
+            </div>
+
+            <table id="history-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Price</th>
+
+                        <th>Shipping</th>
+
+                        <th>Final</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
